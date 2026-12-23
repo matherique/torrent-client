@@ -51,7 +51,7 @@ export default class Message {
   public isHandshake(message: Buffer): boolean {
     return (
       message.length === message.readUInt8(0) + 49 &&
-      message.toString("utf8", 1) === "BitTorrent protocol"
+      message.toString("utf8", 1, 20) === "BitTorrent protocol"
     );
   }
 

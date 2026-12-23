@@ -1,4 +1,3 @@
-import * as fs from "fs";
 import consoleLog from "./console.log";
 import consoleError from "./console.error";
 

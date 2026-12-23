@@ -35,7 +35,7 @@ export default class UDP implements UDPSocket {
       message.length,
       this.port,
       this.hostname,
-      (error, byts) => {
+      (error, _byts) => {
         if (error) {
           log("Error sending message", error);
         }
