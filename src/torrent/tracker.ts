@@ -143,7 +143,7 @@ export default class Tracker {
           const port = address.readUInt16BE(4)
 
           return { ip, port }
-        } catch (error) {
+        } catch {
           return null
         }
       }).filter(Boolean);

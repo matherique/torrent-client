@@ -1,7 +1,5 @@
 import bencode from "bencode";
 import crypto from "crypto";
-import bignum from "bignum";
-import { Url, parse } from "url";
 
 import { TorrentInfo, TorrentPices } from "../types";
 import { createLogger } from "../logger";
@@ -17,8 +15,8 @@ export default class Torrent {
     this.data = this.decode(content);
   }
 
-  public getTracker(): Url {
-    return parse(this.data.announce.toString("utf8"));
+  public getTracker(): URL {
+    return new URL(this.data.announce.toString("utf8"));
   }
 
   public getPiecesSize(): number {
@@ -46,11 +44,13 @@ export default class Torrent {
       size = this.data.info.files.map((file) => file.length).reduce((a, b) => a + b)
     }
 
-    return bignum.toBuffer(size, { size: 8, endian : 'big'});
+    const buf = Buffer.alloc(8);
+    buf.writeBigUInt64BE(BigInt(size));
+    return buf;
   }
 
-  public pieceLen(index: number): number { 
-    const totalLength = bignum.fromBuffer(this.getSize()).toNumber();
+  public pieceLen(index: number): number {
+    const totalLength = Number(this.getSize().readBigUInt64BE());
     const pieceLength = this.getInfo()["piece length"];
 
     const lastPieceLength = totalLength % pieceLength;

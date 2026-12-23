@@ -167,7 +167,7 @@ class Download extends Handlers {
         fs.closeSync(this.target);
       } catch (error) {
         log("Error file close", error);
-        console.log("Error", error.message);
+        console.log("Error", error instanceof Error ? error.message : error);
         return;
       }
 
